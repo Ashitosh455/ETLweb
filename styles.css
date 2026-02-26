@@ -1,0 +1,10 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Highlight missing cells in preview table */
+.missing-cell {
+    background-color: #7f1d1d !important; /* dark red */
+    color: #ffb3b3 !important;
+    font-weight: bold;
+}

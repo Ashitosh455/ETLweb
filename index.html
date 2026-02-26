@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ETL Pipeline Web App</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Papa Parse -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="p-6 max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-6 text-center">ETL Pipeline Web App</h1>
+
+        <!-- Upload Box -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-xl mb-6">
+            <label class="block mb-2 text-lg">Upload CSV File</label>
+            <input id="csvInput" type="file" accept=".csv" 
+                class="block w-full text-white bg-gray-700 p-3 rounded-lg" />
+        </div>
+
+        <!-- Missing Values -->
+        <div id="missingSection" class="hidden bg-gray-800 p-6 rounded-xl shadow-xl mb-6"></div>
+
+        <!-- Cleaning Options -->
+        <div id="cleanOptions" class="hidden bg-gray-800 p-6 rounded-xl shadow-xl mb-6">
+            <h2 class="text-xl font-bold mb-4">Choose Data Cleaning Method</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="cleanData('forward')" 
+                    class="px-4 py-2 bg-blue-600 rounded-lg">Forward Fill</button>
+
+                <button onclick="cleanData('backward')" 
+                    class="px-4 py-2 bg-green-600 rounded-lg">Backward Fill</button>
+
+                <button onclick="cleanData('mean')" 
+                    class="px-4 py-2 bg-yellow-600 rounded-lg">Mean Fill</button>
+
+                <button onclick="cleanData('drop')" 
+                    class="px-4 py-2 bg-red-600 rounded-lg">Drop Rows</button>
+            </div>
+        </div>
+
+        <!-- Output Table -->
+        <div id="outputSection" class="hidden bg-gray-800 p-6 rounded-xl shadow-xl mb-6"></div>
+
+        <!-- Download -->
+        <div id="downloadSection" class="hidden text-center mt-6">
+            <button id="downloadBtn" onclick="downloadCSV()" 
+                class="px-6 py-3 bg-purple-600 rounded-lg text-lg">Download Transformed CSV</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
